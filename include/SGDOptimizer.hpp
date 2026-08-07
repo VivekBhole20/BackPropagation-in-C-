@@ -2,21 +2,36 @@
 
 #include <vector>
 #include "Matrix.hpp"
+#include "Linear.hpp"
 
 template <typename T>
 class SGDOptimizer{
     T lr;
 
     std::vector<Matrix<T>*> parameters;
-    std::vector<Matrix<T>*> gradients;
+    std::vector<const Matrix<T>*> gradients;
 
     public:
-        SGDOptimizer(T learning_rate) : lr(learning_rate) {}
+        SGDOptimizer(const T learning_rate) : lr(learning_rate) {}
 
-        void registerParams(Matrix<T> &params,Matrix<T> &grads)
+        void set_learning_rate(T new_lr) { this->lr = new_lr; }
+        T get_learning_rate() const { return this->lr; }
+
+        void registerParams(Matrix<T> &params,const Matrix<T> &grads)
         {
-            parameters.push_back(&params);
-            gradients.push_back(&grads);
+            if (params.rows() != grads.rows() || params.cols() != grads.cols())
+            {
+                throw std::invalid_argument("SGDOptimizer::registerParams: param and grad shapes must match");
+            }
+            
+            this->parameters.push_back(&params);
+            this->gradients.push_back(&grads);
+        }
+
+        void registerParams(Linear<T> &layer)
+        {
+            this->registerParams(layer.get_W(), layer.get_Wgrad());
+            this->registerParams(layer.get_b(), layer.get_bgrad());
         }
 
         void step()

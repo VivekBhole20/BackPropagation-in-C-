@@ -1,0 +1,15 @@
+# Executables & Build Artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+microtorch_bench
+train_bench_*
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+build/
