@@ -40,7 +40,7 @@ A bare-metal, dependency-free C++17 deep learning runtime and backpropagation fr
 
 The framework follows PyTorch-style modular abstractions, separating memory management, layer definitions, and optimization routines:
 
-* **`Matrix<T>`:** Row-major storage container handling vector memory, SIMD matrix multiplication (`dot_out`), and in-place transposes (`transpose_out`).
+* **`Matrix<T>`:** Row-major storage container handling vector memory, SIMD matrix multiplication (`matrix_multiplication_out`), and in-place transposes (`transpose_out`).
 * **`Linear`:** Fully connected dense layer holding weights $W$, bias $b$, and pre-allocated backward buffers ($W^T$, $X^T$, $dW$, $db$).
 * **`ReLU`:** Element-wise rectified linear unit activation with pass-through gradient masking.
 * **`SoftmaxCrossEntropyLoss`:** Combined numerically stable softmax activation and cross-entropy loss calculation.
@@ -121,7 +121,7 @@ g++ -O3 -std=c++17 -Iinclude -march=native -fopenmp src/main.cpp -o microtorch_b
 
 ```cpp
 template <typename T>
-void Matrix<T>::dot_out(const Matrix<T> &rhs, Matrix<T> &out) const {
+void Matrix<T>::matrix_multiplication_out(const Matrix<T> &rhs, Matrix<T> &out) const {
     size_t m = this->rows(), p = this->cols(), n = rhs.cols();
     size_t total_flops = 2 * m * n * p;
 

@@ -3,12 +3,15 @@
 #include <random>
 
 #include "Matrix.hpp"
-#include "Linear.hpp"
-#include "Relu.hpp"
-#include "SoftmaxCrossEntropyLoss.hpp"
-#include "SGDOptimizer.hpp"
+#include "manual/Linear.hpp"
+#include "manual/Relu.hpp"
+#include "manual/SoftmaxCrossEntropyLoss.hpp"
+#include "manual/SGDOptimizer.hpp"
 
 int main() {
+    using microtorch::Matrix;
+    using namespace microtorch::manual;
+
     using T = float;
 
     // Hyperparameters

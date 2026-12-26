@@ -13,3 +13,4 @@ train_bench_*
 .idea/
 .DS_Store
 build/
+/data/

@@ -208,7 +208,7 @@ class Matrix{
 
         // This is a standalone cross multiplication function between 2 matrices.
         
-        void dot_out(const Matrix<T> &rhs,Matrix<T> &out) const
+        void matrix_multiplication_out(const Matrix<T> &rhs,Matrix<T> &out) const
         {
             if(this->cols() != rhs.rows())
             {
@@ -234,7 +234,7 @@ class Matrix{
             }
         }
 
-        Matrix<T> dot (const Matrix<T> &rhs) const
+        Matrix<T> matrix_multiplication(const Matrix<T> &rhs) const
         {
             if(this->cols() != rhs.rows())
             {
@@ -244,7 +244,7 @@ class Matrix{
             size_t m=this->rows(),n=rhs.cols();
             Matrix<T> res(m,n,static_cast<T>(0.0));
 
-            this->dot_out(rhs,res);
+            this->matrix_multiplication_out(rhs,res);
 
             return res;
         }

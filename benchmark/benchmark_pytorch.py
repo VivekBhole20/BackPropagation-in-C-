@@ -5,7 +5,7 @@ import time
 
 
 #torch.set_num_threads(8)
-
+torch.set_num_threads(1)
 # Define your small MLP
 class Net(nn.Module):
     def __init__(self):
